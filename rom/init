@@ -10,6 +10,8 @@ trymdev() {
 
 echo "initializing google balls :steamhappy:"
 
+sleep 2
+
 mkdir -p /proc
 mkdir -p /sys
 mkdir -p /dev
@@ -17,6 +19,8 @@ mkdir -p /dev
 mount -t proc proc /proc
 mount -t sysfs sys /sys
 mount -t devtmpfs dev /dev || trymdev
+
+sleep 2
 
 while true; do
 	/googleballs-drm

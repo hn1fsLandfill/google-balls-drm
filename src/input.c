@@ -53,8 +53,18 @@ void poll_input() {
 		mx = libinput_event_pointer_get_absolute_x_transformed(pointer, gw);
 		my = libinput_event_pointer_get_absolute_y_transformed(pointer, gh);
 	} else if(event_type == LIBINPUT_EVENT_POINTER_MOTION) {
-		//struct libinput_event_pointer *pointer = libinput_event_get_pointer_event(event);
-		// FIXME: add mouse support?
+		struct libinput_event_pointer *pointer = libinput_event_get_pointer_event(event);
+		int dx = libinput_event_pointer_get_dx(pointer);
+		int dy = libinput_event_pointer_get_dy(pointer);
+
+		mx += dx;
+		my += dy;
+
+		if(mx < 0) mx = 0;
+		else if(mx > gw) mx = gw;
+
+		if(my < 0) my = 0;
+		else if(my > gh) my = gh;
 	}
 
 	libinput_event_destroy(event);
